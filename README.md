@@ -84,8 +84,7 @@
 
 問題や要望がある場合は、以下にお問い合わせください：
 
-- [GitHub Issues](https://github.com/yourusername/discord-vc-bot/issues)
-- Discord: `@your_discord_username`
+- [GitHub Issues](https://github.com/torifo/discord-vc-watcher-bot/issues)
 
 ## ライセンス
 
