@@ -6,7 +6,7 @@
 
 - **自動キック機能**: 一定時間無音のユーザーを自動的にVCからキック
 - **作業モード**: 長時間の作業用に警告付きの延長タイマー
-- **柔軟な設定**: サーバーごとにタイムアウト時間やチャンネルを個別設定
+- **柔軟な設定**: サーバーごとにタイムアウト時間やログチャンネルを個別設定
 - **ログ機能**: キック履歴やBot動作のログを記録
 
 ## 動作仕様
@@ -27,9 +27,14 @@
 
 ## Botの招待
 
-以下のリンクからBotをサーバーに招待できます：
+共通の招待リンクはありません。自分のアプリを作り、そのIDの招待リンクを作ります。
 
-[Botを招待](https://discord.com/api/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=8396800&scope=bot%20applications.commands)
+1. [Discord Developer Portal](https://discord.com/developers/applications) の「New Application」でアプリを作る
+2. 「OAuth2」の「URL Generator」で、Scopes の `bot` と `applications.commands` を選ぶ
+3. Bot Permissions で下の「必要な権限」を選ぶ
+4. 生成されたURLを開き、Botをサーバーに追加する
+
+トークンやIntentの設定は [SETUP_GUIDE.md](SETUP_GUIDE.md) を参照してください。
 
 ### 必要な権限
 
@@ -38,6 +43,7 @@
 - Embed Links（埋め込みリンク）
 - Connect（接続）
 - Move Members（メンバーを移動）
+- Manage Roles（ロールの管理。`/vc work` で「作業中」ロールを付け外しするため）
 - Use Voice Activity（音声検出を使用）
 
 ## 使用方法
@@ -46,38 +52,28 @@
 
 | コマンド | 説明 |
 |---------|------|
-| `/vc status` | 現在の設定状況を表示 |
-| `/vc work` | 作業モードに切り替え |
-| `/vc normal` | 通常モードに戻す |
-| `/vc stop` | 監視を停止 |
-| `/vc start` | 監視を開始 |
+| `/vc work` | 作業モードの切り替え（もう一度実行すると通常モードに戻る） |
+| `/vc status` | 現在の監視状態とタイムアウト時間を表示 |
 
 ### 管理者コマンド
 
 | コマンド | 説明 |
 |---------|------|
-| `/vc config timeout <秒>` | 通常タイムアウト時間を設定 |
-| `/vc config work-timeout <秒>` | 作業タイムアウト時間を設定 |
-| `/vc config grace-period <秒>` | 猶予期間を設定 |
-| `/vc config min-users <人数>` | 最小ユーザー数を設定 |
-| `/vc setchannel <チャンネル>` | 監視チャンネルを設定 |
-| `/vc unsetchannel <チャンネル>` | 監視チャンネルを解除 |
+| `/vc enable` | VC監視を有効化 |
+| `/vc disable` | VC監視を無効化 |
+| `/vc timeout [normal] [work]` | タイムアウト時間を設定（分単位） |
 | `/vc setlog <チャンネル>` | ログチャンネルを設定 |
+
+作業モードのDM警告は、`work` に設定した時間の半分が過ぎた時点で届きます。
 
 ## 設定例
 
 ```bash
 # 通常モードを45分に設定
-/vc config timeout 2700
+/vc timeout normal:45
 
 # 作業モードを3時間に設定
-/vc config work-timeout 10800
-
-# 猶予期間を10分に設定
-/vc config grace-period 600
-
-# 最小ユーザー数を1人に設定（一人でもキックされる）
-/vc config min-users 1
+/vc timeout work:180
 ```
 
 ## サポート
